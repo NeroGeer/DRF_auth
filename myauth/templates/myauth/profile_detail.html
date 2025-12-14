@@ -1,0 +1,36 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}About me{% endblock %}
+
+{% block body %}
+
+        <h1>Профиль пользователя {{ profile.user.username }}</h1>
+
+        {% if profile.avatar %}
+            <img src="{{ profile.avatar.url }}" width="50" alt="{{ profile.user.username }}">
+        {% else %}
+            <h3>Avatar not found</h3>
+        {% endif %}
+
+        {% if request.user == profile.user or request.user.is_staff %}
+            <a href="{% url 'myauth:edit-avatar' %}">Изменить аватар</a>
+        {% endif %}
+
+        <div>
+            <p>Username: {{ user.username }}</p>
+            <p>First name: {{ user.profile.first_name }}</p>
+            <p>Last name: {{ user.profile.last_name }}</p>
+            <p>Middle name: {{ user.profile.middle_name }}</p>
+            <p>Email: {{ user.email }}</p>
+        </div>
+            
+    
+        <br>
+        <div>
+            {% if can_edit %}
+                <p><a href="{% url 'myauth:edit-profile' profile.pk %}">Редактировать профиль</a></p>
+            {% endif %}
+        
+            <p><a href="{% url 'myauth:profile_list' %}">Список пользователей</a></p>
+        </div>
+{% endblock %}

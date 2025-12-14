@@ -1,0 +1,28 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}User List{% endblock %}
+
+{% block body %}
+    <h1>User List</h1>
+    <div>
+        <ul>
+        {% for profile in profiles %}
+            <li>
+                <a href="{% url 'myauth:profile_detail' profile.pk %}">
+                    Username: {{ profile.user.username }}
+                </a>
+            {% if profile.avatar %}
+                <img src="{{ profile.avatar.url }}" width="50" alt="{{ profile.user.username }}">
+            {% else %}
+                <h3>Avatar not found</h3>
+            {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    </div>
+    
+    <br>
+    <div>
+        <p><a href="{% url 'myauth:about-me' %}">Вернуться к себе на страницу</a></p>
+    </div>
+{% endblock %}

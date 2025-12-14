@@ -1,0 +1,54 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}About me{% endblock %}
+
+{% block body %}
+    <h1>User info</h1>
+
+    {% if user.is_authenticated %}
+        <h2>Detail</h2>
+
+        <div>
+            {% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}" alt="{{ user.profile.avatar.username }}" width="150">
+            {% else %}
+                <h3>Avatar not found</h3>
+    
+            {% endif %}
+    
+            <p><a href="{% url 'myauth:edit-avatar' %}">Изменить аватар</a></p>
+        </div>
+        
+        <br>
+        
+        <div>
+            <p>Username: {{ user.username }}</p>
+            <p>First name: {{ user.profile.first_name }}</p>
+            <p>Last name: {{ user.profile.last_name }}</p>
+            <p>Middle name: {{ user.profile.middle_name }}</p>
+            <p>Email: {{ user.email }}</p>
+        </div>
+        
+
+    {% else %}
+
+        <h2>User is anonymous</h2>
+        
+    {% endif %}
+    <br>
+        <div>
+            <p><a href="{% url 'myauth:edit-profile' pk=user.profile.pk %}">Редактировать профиль</a></p>
+            <p><form method="post" action="{% url 'myauth:logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <p><button type="submit">Выйти из профиля</button></p>
+            </form>
+            <a href="{% url 'myauth:user-deactivate' %}" class="btn btn-danger">
+        Удалить профиль
+            </a>
+        </div>
+        
+        <br>
+        <div>
+            <p><a href="{% url 'myauth:test-forbidden' %}">Страница проверки прав доступа</a></p>
+        </div>
+{% endblock %}

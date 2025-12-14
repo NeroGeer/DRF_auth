@@ -1,0 +1,8 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}Тест доступа{% endblock %}
+
+{% block body %}
+<h1>Страница для пользователей с правом can_view_sensitive или администраторов</h1>
+<p>Вы видите эту страницу, потому что у вас есть доступ.</p>
+{% endblock %}

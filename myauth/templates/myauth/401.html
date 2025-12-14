@@ -1,0 +1,9 @@
+{% extends "myauth/base.html" %}
+
+{% block title %}401 Unauthorized{% endblock %}
+
+{% block body %}
+<h1>401 — Unauthorized</h1>
+<p>Вы должны авторизоваться, чтобы получить доступ к этой странице.</p>
+<a href="{% url 'myauth:login' %}">Войти</a>
+{% endblock %}
